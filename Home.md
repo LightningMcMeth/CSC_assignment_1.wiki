@@ -19,8 +19,8 @@ while the user will have a thread created for them, where the main communication
 
 Every command consists of 2 parts: the command type and the filepath.
 After the user enters the command and filepath, when the user input is being processed, 
-the filepath is added to the already existing relative path for the dedicated server/client storage folder. The server houses a separate storage
-folder for each unique user.
+the filepath is added to the already existing relative path for the dedicated server/client storage folder. This relative path leads to
+the dedicated folder of the user.
 
 
 ### Command and filepath input examples:
@@ -31,8 +31,6 @@ folder for each unique user.
 * PUT Sun-tzu-art-of-war.pdf
 * GET images/memes/venezuelaneconomy.jpg
 
-
-The communication between the client and server is looped, so communication could go on for as long as it is needed.
 
 ### *  GET command:
 1. Along with the command, the user enters a filepath. 
