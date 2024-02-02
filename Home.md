@@ -3,6 +3,13 @@
 The purpose of this protocol is to share files between the client and server.
 Transport layer protocol: TCP.
 
+Upon client startup, user is prompted to enter their username. Afterwards the entered username is sent to the server.
+The server creates a dedicated storage folder for each unique user. The main thread of the server will Listen for new incoming client connections,
+while the user will have a thread created for them, where the main communication between the client and server is looped.
+
+
+## Client commands:
+
 ### Command set:
 * GET
 * PUT
@@ -15,6 +22,7 @@ After the user enters the command and filepath, when the user input is being pro
 the filepath is added to the already existing relative path for the dedicated server/client storage folder. The server houses a separate storage
 folder for each unique user.
 
+
 ### Command and filepath input examples:
 * INFO sequenceDiagram.png
 * LIST root
@@ -22,6 +30,7 @@ folder for each unique user.
 * DELETE image.jpg
 * PUT Sun-tzu-art-of-war.pdf
 * GET images/memes/venezuelaneconomy.jpg
+
 
 The communication between the client and server is looped, so communication could go on for as long as it is needed.
 
