@@ -16,7 +16,12 @@ the filepath is added to the already existing relative path for the dedicated se
 folder for each unique user.
 
 ### Command and filepath input examples:
-INFO sequenceDiagram.png
+* INFO sequenceDiagram.png
+* LIST root
+* LIST folder/hylian_shield.blend
+* DELETE image.jpg
+* PUT Sun-tzu-art-of-war.pdf
+* GET images/memes/venezuelaneconomy.jpg
 
 The communication between the client and server is looped, so communication could go on for as long as it is needed.
 
