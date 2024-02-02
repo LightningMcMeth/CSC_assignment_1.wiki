@@ -33,12 +33,13 @@ the dedicated folder of the user.
 
 
 ### *  GET command:
-1. Along with the command, the user enters a filepath. 
-2. The filepath specifies where exactly the file is located within the storage folder. 
-3. Then the command and filepath are sent to the server. 
+1. Along with the command, the user enters a filepath.
+2. The filepath specifies where exactly the file is located within the storage folder.
+3. Then the command and filepath are sent to the server. The buffer that is sent is of the exact size of the string containing command and filepath.
 4. Afterwards the client side determines that the type of command entered is GET, it calls the corresponding "getFile" method of the server class.
-5. getFile method first calls "readFile" method of the FileManager class.
-6. readFile reads the file as binary, determines the size of the buffer and saves the contents to the buffer. Then it returns the buffer.
+5. On the client side, getFile first receives a streamsize variable (8 bytes) containing the size of the file. Afterwards getFile receives another streamsize variable (8 bytes) containing the size of the chunks that the server will send over. The server sends over this data in the same order as it was mentioned here.
+6. The server receives the message containing the command and filepath. It parses this message into 2 separate strings: commandType and filepath.
+It determines that the command type is get and calls the corresponding getFile method. This method, as mentioned previously, sends a streamsize containing fileSize and a streamsize containing the chunk size.
 7. getFile retrieves the buffer size and sends it to the client.
 8. The client accepts buffer size and prepares its buffer for the file.
 9. The server sends the buffer with the file contents to the client.
