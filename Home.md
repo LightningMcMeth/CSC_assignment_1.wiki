@@ -12,7 +12,11 @@ Transport layer protocol: TCP.
 
 Every command consists of 2 parts: the command type and the filepath.
 After the user enters the command and filepath, when the user input is being processed, 
-the filepath is added to the already existing relative path for the dedicated server/client storage folder.
+the filepath is added to the already existing relative path for the dedicated server/client storage folder. The server houses a separate storage
+folder for each unique user.
+
+### Command and filepath input examples:
+INFO sequenceDiagram.png
 
 The communication between the client and server is looped, so communication could go on for as long as it is needed.
 
