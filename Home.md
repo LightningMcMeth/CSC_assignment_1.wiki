@@ -34,13 +34,13 @@ the dedicated folder of the user.
 
 ### *  GET command:
 1. Along with the command, the user enters a filepath.
-2. The filepath specifies where exactly the file is located within the storage folder.
+2. The filepath specifies where exactly the file is located within the user's dedicated storage folder.
 3. Then the command and filepath are sent to the server. The buffer that is sent is of the exact size of the string containing command and filepath.
 4. Afterwards the client side determines that the type of command entered is GET, it calls the corresponding "getFile" method of the server class.
 5. On the client side, getFile first receives a streamsize variable (8 bytes) containing the size of the file. Afterwards getFile receives another streamsize variable (8 bytes) containing the size of the chunks that the server will send over. The server sends over this data in the same order as it was mentioned here.
 6. The server receives the message containing the command and filepath. It parses this message into 2 separate strings: commandType and filepath.
-It determines that the command type is get and calls the corresponding getFile method. This method, as mentioned previously, sends a streamsize containing fileSize and a streamsize containing the chunk size.
-7. getFile retrieves the buffer size and sends it to the client.
+It determines that the command type is get and calls the corresponding getFile method. This method, as mentioned previously, sends a streamsize containing fileSize and a streamsize containing the chunk size (currently the chunk size is set to 4196 bytes, this can be changed only on the server side). 
+7. Afterwards the server starts sending over chunks to the client until the amount of bytes sent by the server matches the size of the file that is being sent.
 8. The client accepts buffer size and prepares its buffer for the file.
 9. The server sends the buffer with the file contents to the client.
 10. The client accepts the buffer and with the "writeFile" method of the FileManager class saves the file at the specified filepath.
