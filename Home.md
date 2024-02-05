@@ -21,6 +21,8 @@ Every command consists of 2 parts: the command type and the filepath.
 After the user enters the command and filepath, when the user input is being processed, 
 the filepath is added to the already existing relative path for the dedicated server/client storage folder. This relative path leads to
 the dedicated folder of the user.
+The server can accept commands up to 1024 bytes in size.
+Whenever a user enters a name of a file as a filepath parameter, the server will search for said file within the users dedicated storage folder.
 
 
 ### Command and filepath input examples:
@@ -39,27 +41,30 @@ the dedicated folder of the user.
 4. Afterwards the client side determines that the type of command entered is GET, it calls the corresponding "getFile" method of the server class.
 5. On the client side, getFile first receives a streamsize variable (8 bytes) containing the size of the file. Afterwards getFile receives another streamsize variable (8 bytes) containing the size of the chunks that the server will send over. The server sends over this data in the same order as it was mentioned here.
 6. The server receives the message containing the command and filepath. It parses this message into 2 separate strings: commandType and filepath.
-It determines that the command type is get and calls the corresponding getFile method. This method, as mentioned previously, sends a streamsize containing fileSize and a streamsize containing the chunk size (currently the chunk size is set to 4196 bytes, this can be changed only on the server side). 
-7. Afterwards the server starts sending over chunks to the client until the amount of bytes sent by the server matches the size of the file that is being sent.
-8. The client accepts buffer size and prepares its buffer for the file.
-9. The server sends the buffer with the file contents to the client.
-10. The client accepts the buffer and with the "writeFile" method of the FileManager class saves the file at the specified filepath.
+It determines that the command type is get and calls the corresponding getFile method. 
+7. This method, as mentioned previously, sends a streamsize containing fileSize and a streamsize containing the chunk size (by default the chunk size is set to 4196 bytes).
+8. Afterwards the server starts sending over chunks to the client until the amount of bytes sent by the server matches the size of the file that is being sent.
+10. As they're being sent, the chunks are being written to a file. Upon completion, a working file is created.
 
 
 ### * PUT command:
-1. User enters command and filepath.
-2. Client sends user input to the server.
-3. Server processes the input, calls the corresponding "putFile" method of the server class. The server prepares to receive file buffer size.
-4. Client finds file via specified path, reads it as binary, determines the size of the buffer and loads the file into the buffer.
-5. Client sends the buffer size and the buffer itself.
-6. The server accepts the buffer size, allocates a buffer for the file data.
-7. The server calls the "writeFile" method of the FileManager class and saves the file in the specified filepath.
+1. Along with the command, the user enters a filepath.
+2. The command and filepath are sent to the server .
+3. Server accepts the user input, parses it, determintes that the command type is "PUT" and calls the corresponding "putFile" method.
+4. "putFile" method of the ClientServer class is called. First it tries to find and open the file at the specified location.
+5. After the file has been opened, its size is retrieved and a buffer the size of a streamsize variable is sent to the server containing the file size.
+6. Server accepts the file size.
+7. Client sends the chunk size in a buffer the size of a streamsize variable.
+8. Server accepts the chunk size, allocates memory to accept chunks.
+9. Afterwards the client starts sending out file chunks of the specified size (currently set to 4196) until the total amount of bytes sent matches the file size.
+10. As they're being sent, the chunks are being written to a file. Upon completion, a working file is created.
+
 
 ### * DELETE command:
 1. User enters command and filepath.
 2. Client sends user input to the server.
 3. Server processes the input, calls the corresponding "deleteFile" method of the server class.
-4. deleteFile finds the file at the specified filepath and deletes it.
+4. deleteFile finds the file at the specified filepath within the users dedicated storage folder. If the file can't be found, an error is thrown.
 5. After file deletion, the server sends confirmation to the client assuring that deletion was successful.
 
 ### * INFO command:
@@ -68,10 +73,12 @@ It determines that the command type is get and calls the corresponding getFile m
 3. Server processes the input, calls the corresponding "viewFileInfo" method of the server class.
 4. viewFileInfo locates the specified file, extracts the desired information and concatenates it into a string.
 5. Then the string containing file info is sent to the client, where it gets printed into console afterwards.
+The client can at most accept a c-string of up to 256 bytes.
 
 ### * LIST command:
-1. User enters command and filepath. The char '-' is a valid filepath input, it is used to list the files in the root of the file storage.
+1. User enters command and filepath. The char '-' is a valid filepath input, it is used to list the files in the root of the users dedicated storage folder. Inputting "root" as a filepath parameter will list all the dedicated storage folders of every user on the server.
 2. Client sends user input to the server.
 3. Server processes the input, calls the corresponding "viewListInfo" method of the server class.
 4. viewListInfo iterates over all the files in the specified directory while adding them to stringstream.
 5. After all the file names have been added to the stringstream, they're converted to a c-string and sent to the client, where it get printed in console.
+The client can at most receive a c-string of up to 1024 bytes.
